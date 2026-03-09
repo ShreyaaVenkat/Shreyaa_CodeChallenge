@@ -112,7 +112,10 @@ public class PlayerService {
     
     public void deletePlayer(Long id){
 
-        repo.deleteById(id);
+        Player player = repo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Player not found with id " + id));
+
+        repo.delete(player);
     }
 
 }
