@@ -1,5 +1,5 @@
 package com.hexaware.cms.controller;
-
+import org.springframework.web.bind.annotation.CrossOrigin;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.*;
 import com.hexaware.cms.dto.PlayerDTO;
 import com.hexaware.cms.service.PlayerService;
 
+import jakarta.validation.Valid;
+@CrossOrigin(origins = "http://localhost:3000")
 @RestController
 @RequestMapping("/api/players")
 public class PlayerController {
@@ -26,12 +28,12 @@ public class PlayerController {
     }
 
     @PostMapping
-    public PlayerDTO addPlayer(@RequestBody PlayerDTO dto){
+    public PlayerDTO addPlayer(@Valid @RequestBody PlayerDTO dto){
         return service.addPlayer(dto);
     }
 
     @PutMapping("/{id}")
-    public PlayerDTO updatePlayer(@PathVariable Long id,@RequestBody PlayerDTO dto){
+    public PlayerDTO updatePlayer(@PathVariable Long id,@Valid @RequestBody PlayerDTO dto){
         return service.updatePlayer(id, dto);
     }
 

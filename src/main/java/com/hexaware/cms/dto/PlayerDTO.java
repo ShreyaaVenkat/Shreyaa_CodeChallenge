@@ -1,10 +1,18 @@
 package com.hexaware.cms.dto;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+
 public class PlayerDTO {
 
     private Long playerId;
+    @NotBlank(message = "Player name cannot be empty")
     private String playerName;
+    @Max(value = 99, message="Jersey number must be maximum 2 digits")
     private int jerseyNumber;
+    @Pattern(regexp = "Batsman|Bowler|Keeper|All Rounder",
+            message="Role must be Batsman, Bowler, Keeper or All Rounder")
     private String role;
     private int totalMatches;
     private String teamName;
